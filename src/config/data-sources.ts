@@ -93,7 +93,7 @@ export const SEASONS: SeasonConfig[] = [
       {
         label: "TQE-5",
         course: "Haevici CC",
-        koreanCourse: "해비치 CC",
+        koreanCourse: "해비치 서울",
         deadline: "8/11/2026",
         setup: "Left / Left",
       },
