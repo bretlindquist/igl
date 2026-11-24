@@ -201,3 +201,9 @@ export const DEFAULT_SEASON = SEASONS[0];
 export function getSeason(id: string): SeasonConfig {
   return SEASONS.find((s) => s.id === id) || DEFAULT_SEASON;
 }
+
+/** The season before this one, if we have its data. SEASONS is ordered newest first. */
+export function getPreviousSeason(id: string): SeasonConfig | undefined {
+  const index = SEASONS.findIndex((s) => s.id === id);
+  return index === -1 ? undefined : SEASONS[index + 1];
+}

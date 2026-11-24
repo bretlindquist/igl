@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import type { SeasonConfig } from "@/config/data-sources";
 
 export interface OOMPlayer {
@@ -86,7 +86,8 @@ async function fetchCSV(url: string): Promise<string[][]> {
 export function parseOOM(rows: string[][]): OOMPlayer[] {
   const dataRows = rows.slice(2);
   const players = dataRows
-    .filter(row => row.length >= 12 && row[1])
+    // Some season sheets end with a "Grand Total" summary row; it isn't a player.
+    .filter(row => row.length >= 12 && row[1] && !row[1].includes("Grand Total"))
     .map(row => ({
       screenName: row[1],
       rounds: [
@@ -168,13 +169,14 @@ export function parseEclectic(rows: string[][]): EclecticPlayer[] {
   }));
 }
 
-export function useOOMData(season: SeasonConfig) {
+export function useOOMData(season: SeasonConfig | undefined) {
   return useQuery({
-    queryKey: ["oom", season.id],
+    queryKey: ["oom", season?.id],
     queryFn: async () => {
-      const rows = await fetchCSV(season.dataSources.oom);
+      const rows = await fetchCSV(season!.dataSources.oom);
       return parseOOM(rows);
     },
+    enabled: !!season,
     staleTime: 5 * 60 * 1000,
   });
 }
@@ -190,6 +192,32 @@ export function useTQEData(season: SeasonConfig, key: string) {
     },
     enabled: !!season.dataSources[key],
     staleTime: 5 * 60 * 1000,
+  });
+}
+
+export const TQE_KEYS = ["tqe1", "tqe2", "tqe3", "tqe4", "tqe5", "tqe6", "tqe7"] as const;
+
+/** Every TQE event for a season, sharing cache entries with useTQEData. */
+export function useAllTQEData(season: SeasonConfig, enabled = true) {
+  return useQueries({
+    queries: TQE_KEYS.map((key) => ({
+      queryKey: ["tqe", season.id, key],
+      queryFn: async () => {
+        const url = season.dataSources[key];
+        if (!url) return [];
+        const rows = await fetchCSV(url);
+        return parseTQE(rows);
+      },
+      enabled,
+      staleTime: 5 * 60 * 1000,
+    })),
+    combine: (results) => ({
+      data: results.every((result) => result.data !== undefined)
+        ? results.map((result) => result.data as TQEPlayer[])
+        : undefined,
+      isLoading: results.some((result) => result.isLoading),
+      isError: results.some((result) => result.isError),
+    }),
   });
 }
 

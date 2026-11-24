@@ -102,6 +102,17 @@ describe("data sources", () => {
     ]);
   });
 
+  it("skips the sheet's Grand Total summary row", () => {
+    const rows = parseCSV([
+      "header 1",
+      "header 2",
+      "1,player one,10,12,14,16,18,20,22,112,16.0,1",
+      ",Grand Total,10,12,14,16,18,20,22,112,16.0,",
+    ].join("\n"));
+
+    expect(parseOOM(rows).map((player) => player.screenName)).toEqual(["player one"]);
+  });
+
   it("sorts TQE players by final points descending", () => {
     const rows = parseCSV([
       "header 1",

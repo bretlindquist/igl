@@ -128,6 +128,17 @@
     gap: 0.25rem;
   }
 
+  /* Three view buttons don't fit beside the title on small phones: show icons, label only the active one. */
+  .golf-view-toggle-button {
+    gap: 0.25rem;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .golf-view-toggle-button:not([aria-pressed="true"]) .golf-view-toggle-label {
+    display: none;
+  }
+
   .golf-app-live-badge {
     padding-right: 0.5rem;
     padding-left: 0.5rem;
