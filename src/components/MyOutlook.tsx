@@ -5,8 +5,9 @@ import { motion } from "framer-motion";
 import { Check, Flag, Loader2, Search, Target, UserRound } from "lucide-react";
 import RankBadge from "@/components/RankBadge";
 import SeasonComparison from "@/components/SeasonComparison";
+import SeasonPerformance from "@/components/SeasonPerformance";
 import type { SeasonConfig } from "@/config/data-sources";
-import { useAllTQEData, type OOMPlayer } from "@/hooks/use-leaderboard";
+import { useAllTQEData, type EclecticPlayer, type OOMPlayer } from "@/hooks/use-leaderboard";
 import { parseName } from "@/lib/names";
 import {
   buildOutlookModel,
@@ -78,10 +79,11 @@ interface MyOutlookProps {
   season: SeasonConfig;
   isLive: boolean;
   players: OOMPlayer[] | undefined;
+  eclecticPlayers: EclecticPlayer[] | undefined;
   isLoading: boolean;
 }
 
-const MyOutlook = ({ season, isLive, players, isLoading }: MyOutlookProps) => {
+const MyOutlook = ({ season, isLive, players, eclecticPlayers, isLoading }: MyOutlookProps) => {
   const [myName, setMyName] = useState<string | null>(() =>
     typeof window === "undefined" ? null : readSavedName()
   );
@@ -133,7 +135,7 @@ const MyOutlook = ({ season, isLive, players, isLoading }: MyOutlookProps) => {
       className="space-y-3"
     >
       {isLive ? (
-        <LiveProfile season={season} players={players} me={me} />
+        <LiveProfile season={season} players={players} me={me} eclecticPlayers={eclecticPlayers} />
       ) : (
         <ArchiveProfile players={players} me={me} />
       )}
@@ -152,7 +154,17 @@ const MyOutlook = ({ season, isLive, players, isLoading }: MyOutlookProps) => {
   );
 };
 
-function LiveProfile({ season, players, me }: { season: SeasonConfig; players: OOMPlayer[]; me: OOMPlayer }) {
+function LiveProfile({
+  season,
+  players,
+  me,
+  eclecticPlayers,
+}: {
+  season: SeasonConfig;
+  players: OOMPlayer[];
+  me: OOMPlayer;
+  eclecticPlayers: EclecticPlayer[] | undefined;
+}) {
   const tqe = useAllTQEData(season);
   const model = useMemo(() => (tqe.data ? buildOutlookModel(players, tqe.data) : null), [players, tqe.data]);
   const meIndex = players.indexOf(me);
@@ -183,6 +195,7 @@ function LiveProfile({ season, players, me }: { season: SeasonConfig; players: O
         <Spinner label="Running the numbers..." />
       ) : (
         <>
+          <SeasonPerformance season={season} me={me} tqeEvents={tqe.data!} eclecticPlayers={eclecticPlayers} />
           <OutlookBars outlook={outlook} />
           <Targets outlook={outlook} />
           <OpenRoundsNudge outlook={outlook} />

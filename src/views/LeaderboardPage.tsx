@@ -114,7 +114,13 @@ export default function LeaderboardPage() {
 
       <main className={`golf-app-main container mx-auto space-y-4 px-4 py-4 ${shellWidth}`}>
         {isMe ? (
-          <MyOutlook season={season} isLive={isLive} players={oom.data} isLoading={oom.isLoading} />
+          <MyOutlook
+            season={season}
+            isLive={isLive}
+            players={oom.data}
+            eclecticPlayers={eclectic.data}
+            isLoading={oom.isLoading}
+          />
         ) : (
           <SearchBar value={search} onChange={setSearch} />
         )}
