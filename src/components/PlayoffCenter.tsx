@@ -95,7 +95,6 @@ export default function PlayoffCenter() {
           <p className="po-eyebrow"><span /> Autumn 2026 <span /> Seoul, Korea</p>
           <h1>THE <em>PLAYOFFS</em></h1>
           <p className="po-hero-summary">24 qualifiers compete for the Cup, Shield, and Plate.</p>
-          <a className="po-cta" href="#draw">Explore the draw <ArrowRight size={16} aria-hidden /></a>
         </div>
       </section>
 

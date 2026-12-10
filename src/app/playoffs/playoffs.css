@@ -29,7 +29,7 @@
     url("/playoffs-fairway.jpg") center 57% / cover;
   border-bottom: 1px solid var(--po-line);
 }
-.po-hero-content { padding-block: clamp(48px, 7vw, 96px) clamp(46px, 6vw, 78px); }
+.po-hero-content { padding-block: clamp(42px, 6vw, 84px) clamp(38px, 5.5vw, 70px); }
 .po-eyebrow, .po-kicker {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700; font-size: 11px; letter-spacing: .13em; text-transform: uppercase;
@@ -43,13 +43,12 @@
 }
 .po-hero h1 em { color: var(--po-gold); font-style: normal; }
 .po-hero-summary { font-size: clamp(14px, 2vw, 19px); color: #e4e9df; }
-.po-cta, .po-primary {
+.po-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px;
   background: var(--po-gold); color: #192013; border-radius: 5px; padding: 9px 15px;
   font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 13px;
 }
-.po-cta { margin-top: 22px; }
-.po-cta:hover, .po-primary:hover { background: #ffe0a0; }
+.po-primary:hover { background: #ffe0a0; }
 
 .po-fixtures {
   display: grid; grid-template-columns: minmax(140px, .55fr) 1fr 1fr; margin-top: 24px;
