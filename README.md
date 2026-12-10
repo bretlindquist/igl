@@ -29,6 +29,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Autumn 2026 playoffs
+
+`/playoffs` uses the locked draw in `src/config/playoffs.ts` and a private Vercel Blob store. Set `BLOB_READ_WRITE_TOKEN` locally to exercise the shared results flow. Production uses `playoffs/autumn-2026.json`. Local and preview requests use `playoffs/autumn-2026-test.json`.
+
+The public endpoint accepts confirmed winners for ready matches. To correct a result at the commissioner's direction, download the production JSON from private Blob storage, change or remove the incorrect report, and remove any downstream reports for the affected matchup path. Verify the corrected bracket before reopening reporting for that path. Use a conditional upload with the current ETag so a simultaneous result isn't overwritten.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

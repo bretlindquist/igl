@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Trophy } from "lucide-react";
 import DeadlinesBanner from "@/components/DeadlinesBanner";
 import EclecticPlayerCard from "@/components/EclecticPlayerCard";
 import EclecticTable from "@/components/EclecticTable";
@@ -113,6 +114,13 @@ export default function LeaderboardPage() {
       </header>
 
       <main className={`golf-app-main container mx-auto space-y-4 px-4 py-4 ${shellWidth}`}>
+        {isLive && (
+          <Link href="/playoffs" className="flex items-center gap-2 rounded-lg border border-accent/35 bg-accent/10 px-3 py-2.5 font-display text-sm font-semibold text-accent hover:bg-accent/15">
+            <Trophy className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="flex-1">Autumn 2026 Playoffs</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
+        )}
         {isMe ? (
           <MyOutlook
             season={season}
