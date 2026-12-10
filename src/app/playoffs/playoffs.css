@@ -51,14 +51,14 @@
 .po-primary:hover { background: #ffe0a0; }
 
 .po-fixtures {
-  display: grid; grid-template-columns: minmax(140px, .55fr) 1fr 1fr; margin-top: 24px;
-  border: 1px solid var(--po-line); border-radius: 9px; background: var(--po-panel); overflow: hidden;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; margin-top: 24px;
+  border: 1px solid var(--po-line); border-radius: 9px; background: var(--po-line); overflow: hidden;
 }
 .po-fixtures-label {
-  display: flex; align-items: center; gap: 9px; padding: 14px;
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; padding: 8px 14px;
   background: #1a2b1e; color: var(--po-gold); font-family: "Space Grotesk", sans-serif; font-weight: 700;
 }
-.po-fixture { position: relative; display: grid; gap: 2px; text-align: left; padding: 11px 36px 11px 16px; border-left: 1px solid var(--po-line); }
+.po-fixture { position: relative; display: grid; align-content: start; gap: 2px; text-align: left; padding: 9px 27px 9px 12px; background: var(--po-panel); }
 .po-fixture:hover { background: #1c2c23; }
 .po-fixture strong { font-size: 15px; }
 .po-fixture strong small { color: var(--po-muted); font-weight: 500; }
@@ -179,9 +179,9 @@
   .po-hero { background-position: center, center, 62% center; }
   .po-hero h1 { font-size: clamp(47px, 9.5vw, 70px); }
   .po-fixtures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .po-fixtures-label { grid-column: 1 / -1; border-bottom: 1px solid var(--po-line); padding: 7px 11px; font-size: 13px; }
+  .po-fixtures-label { padding: 7px 11px; font-size: 13px; }
   .po-fixture { padding-left: 10px; padding-right: 22px; }
-  .po-fixture:first-of-type { border-left: 0; }
+  .po-fixture:nth-of-type(odd):last-child { grid-column: 1 / -1; }
   .po-fixture svg { right: 6px; width: 12px; }
   .po-draw { margin-top: 29px; }
   .po-divisions button { padding: 7px; gap: 6px; }

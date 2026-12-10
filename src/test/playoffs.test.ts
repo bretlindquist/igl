@@ -16,7 +16,18 @@ describe("Autumn playoffs", () => {
       expect(quarters.map(({ slots }) => slots.map(({ player }) => player!.seed - division.firstSeed + 1)))
         .toEqual([[1, 8], [4, 5], [3, 6], [2, 7]]);
     }
-    expect(fixtures.map(({ id }) => id)).toEqual(["shield-qf4", "plate-qf3"]);
+  });
+
+  it("shows each scheduled fixture against the right quarterfinal", () => {
+    const matches = new Map(divisions.flatMap((division) => buildBracket(division, {})[0])
+      .map((match) => [match.id, match]));
+    expect(fixtures.map(({ id }) => matches.get(id)?.slots.map(({ player }) => player?.handle))).toEqual([
+      ["Ju샘보", "unclejoejoe"],
+      ["샤이벨", "JockyWilson"],
+      ["drewd", "덴마크바이킹"],
+      ["tarmin", "kylo"],
+      ["MacPro", "BigRiver"],
+    ]);
   });
 
   it("only accepts a participant in a ready match and never replaces a published winner", () => {
