@@ -1,4 +1,9 @@
+export function formatScreenName(screenName: string): string {
+  return screenName.replace(/^(BigRiver \()Brett(\))/i, "$1Bret$2");
+}
+
 export function parseName(screenName: string): { username: string; displayName: string } {
+  screenName = formatScreenName(screenName);
   const firstParenIndex = screenName.indexOf(" (");
   if (firstParenIndex !== -1) {
     const username = screenName.slice(0, firstParenIndex).trim();

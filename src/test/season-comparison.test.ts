@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { getPreviousSeason } from "@/config/data-sources";
-import { findSamePlayer } from "@/lib/names";
+import { findSamePlayer, formatScreenName, parseName } from "@/lib/names";
 
 describe("season comparison helpers", () => {
+  it("displays BigRiver as Bret while keeping the player's handle and suffix", () => {
+    expect(formatScreenName("BigRiver (Brett) (R)")).toBe("BigRiver (Bret) (R)");
+    expect(parseName("BigRiver (Brett)")).toEqual({ username: "BigRiver", displayName: "Bret" });
+    expect(formatScreenName("anotherPlayer (Brett)")).toBe("anotherPlayer (Brett)");
+    const corrected = { screenName: "BigRiver (Bret)" };
+    expect(findSamePlayer([corrected], "BigRiver (Brett)")).toBe(corrected);
+  });
+
   it("finds the season before, and nothing before the oldest", () => {
     expect(getPreviousSeason("autumn-2026")?.id).toBe("spring-2026");
     expect(getPreviousSeason("spring-2026")?.id).toBe("fall-2025");

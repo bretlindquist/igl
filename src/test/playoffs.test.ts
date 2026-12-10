@@ -10,6 +10,7 @@ describe("Autumn playoffs", () => {
   it("preserves the published cutoff and opening draw across three divisions", () => {
     expect(playoffPlayers).toHaveLength(24);
     expect(playoffPlayers[23].handle).toBe("BigRiver");
+    expect(playoffPlayers[23].name).toBe("Bret");
     expect(playoffPlayers.some(({ handle }) => handle === "kangsterp")).toBe(false);
     for (const division of divisions) {
       const [quarters] = buildBracket(division, {});
@@ -23,11 +24,12 @@ describe("Autumn playoffs", () => {
       .map((match) => [match.id, match]));
     expect(fixtures.map(({ id }) => matches.get(id)?.slots.map(({ player }) => player?.handle))).toEqual([
       ["Ju샘보", "unclejoejoe"],
+      ["MacPro", "BigRiver"],
       ["샤이벨", "JockyWilson"],
       ["drewd", "덴마크바이킹"],
       ["tarmin", "kylo"],
-      ["MacPro", "BigRiver"],
     ]);
+    expect(fixtures.find(({ id }) => id === "plate-qf1")?.date).toBe("Sat, Dec 12");
   });
 
   it("only accepts a participant in a ready match and never replaces a published winner", () => {

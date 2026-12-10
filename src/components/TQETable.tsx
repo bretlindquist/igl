@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { formatScreenName } from "@/lib/names";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { TQEPlayer } from "@/hooks/use-leaderboard";
 
@@ -107,7 +108,7 @@ const TQETable = ({ players }: TQETableProps) => {
                 className={`border-b border-border/30 ${isTop3 ? "bg-primary/5" : i % 2 === 0 ? "bg-card/30" : ""}`}
               >
                 <td className="sticky left-0 z-10 px-2 md:px-3 py-2 text-muted-foreground font-display bg-inherit">{player.rank}</td>
-                <td className="sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap bg-inherit">{player.screenName}</td>
+                <td className="sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap bg-inherit">{formatScreenName(player.screenName)}</td>
                 <td className="px-2 py-2 text-center text-muted-foreground">{player.gross}</td>
                 <td className="px-2 py-2 text-center text-muted-foreground">{player.absoluteNet}</td>
                 <td className="px-2 py-2 text-center text-muted-foreground">{player.compScore}</td>

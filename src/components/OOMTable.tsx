@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
 import type { OOMPlayer } from "@/hooks/use-leaderboard";
+import { formatScreenName } from "@/lib/names";
 
 const GROUP_COLORS = [
   "bg-primary/10",   // Top 8 - gold tint
@@ -101,7 +102,7 @@ const OOMTable = ({ players, courseLegend }: OOMTableProps) => {
                   className={`border-b border-border/30 ${groupBg}`}
                 >
                   <td className={`sticky left-0 z-10 px-2 md:px-3 py-2 text-muted-foreground font-display ${groupBg || "bg-background"}`}>{player.rank}</td>
-                  <td className={`sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap ${groupBg || "bg-background"}`}>{player.screenName}</td>
+                  <td className={`sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap ${groupBg || "bg-background"}`}>{formatScreenName(player.screenName)}</td>
                   {player.rounds.map((r, j) => (
                     <td key={j} className={`px-3 py-2 text-center min-w-[40px] ${r > 0 ? "text-primary font-medium" : "text-muted-foreground/40"}`}>
                       {r}

@@ -8,7 +8,7 @@ import SeasonComparison from "@/components/SeasonComparison";
 import SeasonPerformance from "@/components/SeasonPerformance";
 import type { SeasonConfig } from "@/config/data-sources";
 import { useAllTQEData, type EclecticPlayer, type OOMPlayer } from "@/hooks/use-leaderboard";
-import { parseName } from "@/lib/names";
+import { findSamePlayer, parseName } from "@/lib/names";
 import {
   buildOutlookModel,
   computePlayerOutlook,
@@ -107,7 +107,7 @@ const MyOutlook = ({ season, isLive, players, eclecticPlayers, isLoading }: MyOu
     return <PlayerPicker players={players} onPick={setPending} />;
   }
 
-  const me = players.find((player) => player.screenName === myName);
+  const me = findSamePlayer(players, myName);
   if (!me) {
     return (
       <Panel>

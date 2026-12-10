@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { formatScreenName } from "@/lib/names";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { EclecticPlayer } from "@/hooks/use-leaderboard";
 
@@ -118,7 +119,7 @@ const EclecticTable = ({ players }: EclecticTableProps) => {
                 className={`border-b border-border/30 ${isTop3 ? "bg-primary/5" : i % 2 === 0 ? "bg-card/30" : ""}`}
               >
                 <td className="sticky left-0 z-10 px-2 md:px-3 py-2 text-muted-foreground font-display bg-inherit">{player.rank}</td>
-                <td className="sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap bg-inherit">{player.screenName}</td>
+                <td className="sticky left-6 md:left-8 z-10 px-2 md:px-3 py-2 font-display font-medium text-foreground whitespace-nowrap bg-inherit">{formatScreenName(player.screenName)}</td>
                 {player.holes.map((h, j) => (
                   <td key={j} className={`px-1.5 py-2 text-center ${
                     h === null ? "text-muted-foreground/30" :

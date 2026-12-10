@@ -23,7 +23,7 @@ const field = [
   ["erichsa", "Erich", 162, 9.9],
   ["덴마크바이킹", "Brian", 154, 6.1],
   ["flemster", "Sean", 152, 10.1],
-  ["BigRiver", "Brett", 142, 19.5],
+  ["BigRiver", "Bret", 142, 19.5],
 ] as const;
 
 export const playoffPlayers = field.map(([handle, name, points, handicap], index) => ({
@@ -46,8 +46,8 @@ export const playoffRounds = [
 
 export const fixtures = [
   { id: "shield-qf4", date: "Sat, Dec 12", time: "10:00 AM KST", venue: "HQ" },
+  { id: "plate-qf1", date: "Sat, Dec 12", time: "11:00 AM KST", venue: "Pyeongchang-dong Golfzon" },
   { id: "shield-qf2", date: "Sat, Dec 12", time: "Around 3:30 PM KST", venue: "HQ" },
   { id: "plate-qf3", date: "Sat, Dec 12", time: "Time TBD", venue: "HQ" },
   { id: "shield-qf1", date: "Tue, Dec 15", time: "Morning, KST", venue: "HQ" },
-  { id: "plate-qf1", date: "Date TBD", time: "11:00 AM KST", venue: "Pyeongchang-dong Golfzon" },
 ] as const;
