@@ -252,27 +252,50 @@ function strokeAllowance(first: PlayoffPlayer, second: PlayoffPlayer) {
 }
 
 function MatchCard({ match, focused, onOpen }: { match: PlayoffMatch; focused: boolean; onOpen: () => void }) {
-  const ready = match.slots.every(({ player }) => player);
+  const [first, second] = match.slots.map(({ player }) => player);
+  const ready = !!first && !!second;
+  const allowance = first && second ? strokeAllowance(first, second) : undefined;
+  const statsDescription = match.slots.flatMap(({ player }) => player
+    ? [`${player.name}: handicap ${player.handicap}, playing handicap ${playingHandicap(player)}, ${player.points} OOM points.`]
+    : []);
   const fixture = fixtures.find(({ id }) => id === match.id);
   const upset = match.winner && match.slots.some(({ player }) => player && player.seed < match.winner!.seed);
   return (
     <button id={match.id} type="button" className="po-match" data-focused={focused} data-final={!!match.winner} onClick={onOpen}
-      aria-label={`${match.label}: ${match.slots.map(({ player, source }) => player?.name ?? `winner of ${source}`).join(" vs ")}${match.winner ? `, ${match.winner.name} won` : ""}`}>
+      aria-label={`${match.label}: ${match.slots.map(({ player, source }) => player?.name ?? `winner of ${source}`).join(" vs ")}${match.winner ? `, ${match.winner.name} won` : ""}`}
+      aria-describedby={statsDescription.length ? `${match.id}-stats` : undefined}>
       <span className="po-match-head"><span>{match.label}</span><span>{match.winner ? (upset ? "Final · Upset" : "Final") : fixture ? "Scheduled" : ready ? "Ready" : "Pending"}</span></span>
+      {(first || second) && (
+        <span className="po-stat-head po-player-stats" aria-hidden="true">
+          <span title="Published handicap">HCP</span><span title="Playing handicap">Play</span><span title="Order of Merit points">OOM</span>
+        </span>
+      )}
       {match.slots.map((slot, index) => (
-        <PlayerLine key={index} slot={slot} won={!!match.winner && slot.player?.handle === match.winner.handle} />
+        <PlayerLine key={index} slot={slot} showStats won={!!match.winner && slot.player?.handle === match.winner.handle} />
       ))}
-      <span className="po-match-foot">{match.winner ? "View result" : ready ? "Matchup & result" : "Awaiting qualifiers"} <ArrowRight size={13} aria-hidden /></span>
+      <span className="po-match-foot">
+        <span className={allowance ? "po-stroke-note" : undefined}>{allowance ?? "Awaiting qualifiers"}</span>
+        <ArrowRight size={13} aria-hidden />
+      </span>
+      {!!statsDescription.length && (
+        <span id={`${match.id}-stats`} className="sr-only">{[...statsDescription, allowance].filter(Boolean).join(" ")}</span>
+      )}
     </button>
   );
 }
 
-function PlayerLine({ slot, won = false }: { slot: PlayoffMatch["slots"][number]; won?: boolean }) {
+function PlayerLine({ slot, won = false, showStats = false }: { slot: PlayoffMatch["slots"][number]; won?: boolean; showStats?: boolean }) {
+  const { player } = slot;
   return (
     <span className="po-player" data-winner={won}>
-      <span className="po-seed">{slot.player?.seed ?? "–"}</span>
-      <span className="po-player-name">{slot.player?.name ?? `Winner of ${slot.source}`}</span>
+      <span className="po-seed">{player?.seed ?? "–"}</span>
+      <span className="po-player-name">{player?.name ?? `Winner of ${slot.source}`}</span>
       {won && <Check size={16} aria-label="Winner" />}
+      {showStats && player && (
+        <span className="po-player-stats" aria-hidden="true">
+          <span>{player.handicap}</span><span>{playingHandicap(player)}</span><span>{player.points}</span>
+        </span>
+      )}
     </span>
   );
 }

@@ -114,9 +114,21 @@
 }
 .po-match[data-final="true"] .po-match-head > span:last-child { color: var(--po-gold); }
 .po-match-foot { padding: 5px 10px; color: var(--po-muted); font-size: 10px; }
+.po-match-foot svg { flex: none; }
+.po-stroke-note { color: var(--po-gold); font-weight: 700; }
 .po-player { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 4px 10px; min-width: 0; }
 .po-player + .po-player { border-top: 1px solid #3143398f; }
 .po-player-name { font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; }
+.po-match .po-player { gap: 6px; }
+.po-match .po-player-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.po-match .po-player svg { width: 13px; margin-left: 0; }
+.po-player-stats {
+  display: grid; grid-template-columns: repeat(3, 4.5ch); justify-content: end; gap: 4px; flex: none;
+  color: var(--po-muted); font-size: 11px; font-variant-numeric: tabular-nums; text-align: right;
+}
+.po-stat-head { padding: 4px 10px 0; font-weight: 700; }
+.po-stat-head span { font-size: 9px; }
+.po-player[data-winner="true"] .po-player-stats { color: inherit; }
 .po-seed {
   min-width: 24px; padding: 1px 4px; text-align: center; border-radius: 3px;
   background: #23362a; color: #c2d4c6; font: 700 11px "Space Grotesk", sans-serif;
@@ -124,7 +136,7 @@
 .po-player[data-winner="true"] { background: #203b29; color: var(--po-green); }
 .po-player svg { margin-left: auto; flex: none; }
 .po-champion {
-  position: absolute; top: calc(50% + 80px); left: 0; right: 0;
+  position: absolute; top: calc(50% + 92px); left: 0; right: 0;
   display: flex; align-items: center; gap: 11px; padding: 13px 12px;
   background: #282818; border: 1px solid #736137; border-radius: 7px; color: var(--po-gold);
 }
